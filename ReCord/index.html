@@ -36,10 +36,10 @@
       </h1>
       <div class="take"><span></span></div>
       <nav class="jump" aria-label="Sections">
-        <a href="#why">01 Why</a>
+        <a href="#why">01 “OR” game</a>
         <a href="#method">02 ReCord</a>
         <a href="#see">03 Setup</a>
-        <a href="#results">04 Results</a>
+        <a href="#results">04 Performance</a>
         <a href="#fast">05 Efficiency</a>
         <a href="#cite">06 Paper</a>
       </nav>
@@ -57,20 +57,8 @@
         <span class="btn soon"><span class="btn-emoji" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></span> Code: coming soon</span>
         <span class="btn soon"><span class="btn-emoji" aria-hidden="true">📄</span> Paper: coming soon</span>
       </div>
-      <h2 class="ask">What is reactivity reliance?</h2>
-      <p class="definition">
-        Reactivity reliance is the dependence on other agents yielding instead of the ego adapting.
-      </p>
-      <p class="definition">
-        Truthful coordination emerges from the ego's adaptation, not other agents yielding.
-      </p>
-
       <div class="runs">
-        <p class="compare-lead">
-          <span>Same scene, Same partner.</span>
-          <span>Only reactivity changes.</span>
-          <span>But the results are different!</span>
-        </p>
+        <p class="compare-lead">Same scene. Same partner. Only reactivity changes. But the results are different.</p>
         <div class="run-grid">
           <p class="run-note left">When the partner reacts, it gets out of the way on its own.</p>
           <p class="run-note right">When that partner is replayed, it will not move, so the ego has to yield.</p>
@@ -127,43 +115,140 @@
     <div class="sheet-inner">
       <section id="why">
         <p class="chapter">01</p>
-        <h2>Why the reactivity reliance is important</h2>
-        <ol class="beats">
-          <li>
-            <h3>The ego may learn to depend on other agents yielding instead of adapting itself.</h3>
-            <p>A conflict can often be resolved if <em>either</em> the ego or the partner yields. Reactive-PBT exposes the ego to diverse partners, but those partners still act online. If they repeatedly yield first, the ego may learn to depend on that response instead of learning when to yield itself.</p>
-          </li>
-          <li>
-            <h3>Unseen agents may not respond as expected</h3>
-            <p>Unseen other vehicles may react unexpectedly. Therefore, evaluation on not only whether the ego succeeds with an adaptive partner is needed, but what happens when the same kind of partner no longer adapts to the ego.</p>
-          </li>
-        </ol>
+        <h2>Coordination in autonomous driving is an <span class="or-em">“OR”</span> game</h2>
+        <div class="why-copy">
+          <p>
+            Think Overcooked for a second.
+            Someone has to chop <em>and</em> someone has to serve.
+            Miss one side, and nothing comes out. That’s an <strong>AND</strong> game.
+          </p>
+          <p>
+            Crash avoidance in driving is not like that.
+            Ego goes straight while the other yields — <em>or</em> ego yields while the other turns.
+            Either path is enough. That’s an <strong>OR</strong> game.
+          </p>
+          <p>
+            Convenient, but sneaky.
+            If partners keep yielding in training, the ego never really learns to yield.
+            Then a non-reactive partner shows up, and it just breaks.
+          </p>
+        </div>
+
+        <figure class="or-fig" aria-label="Cooperation is AND; driving coordination is OR">
+          <div class="or-compare">
+            <div class="or-col and">
+              <p class="or-badge and">Cooperation Game (AND)</p>
+              <p class="or-sub">Both agents need the right action for coordination to succeed</p>
+              <div class="or-and-body">
+                <div class="or-kitchen" aria-hidden="true">
+                  <div class="cook cook-ego">
+                    <img class="face" src="images/cook.svg" alt="">
+                    <img class="prop" src="images/onion.svg" alt="">
+                    <span class="role">Ego</span>
+                  </div>
+                  <div class="cook cook-partner">
+                    <img class="face" src="images/cook.svg" alt="">
+                    <span class="plates" aria-hidden="true"></span>
+                    <span class="role">Partner</span>
+                  </div>
+                </div>
+                <ul class="or-verdict">
+                  <li class="ok"><span class="mark">✓</span><div><strong>Success</strong><small>Only if both coordinate</small></div></li>
+                  <li class="bad"><span class="mark">✕</span><div><strong>Failure</strong><small>If either one fails to coordinate</small></div></li>
+                </ul>
+              </div>
+              <p class="or-caption">Ego chop and cook, Partner serves the dish</p>
+            </div>
+
+            <div class="or-col drive">
+              <p class="or-badge drive">Autonomous Driving (OR)</p>
+              <p class="or-sub">Coordination is achieved if either one of the agents takes the appropriate action</p>
+              <div class="or-roads">
+                <div class="road-case">
+                  <svg viewBox="0 0 140 140" role="img" aria-label="Ego goes straight, partner yields">
+                    <defs>
+                      <marker id="arr-ego-solid" markerWidth="4" markerHeight="4" refX="3.2" refY="2" orient="auto" markerUnits="userSpaceOnUse">
+                        <path d="M0 0L4 2L0 4Z" fill="#3f8f4a"/>
+                      </marker>
+                      <marker id="arr-partner-dash" markerWidth="4" markerHeight="4" refX="3.2" refY="2" orient="auto" markerUnits="userSpaceOnUse">
+                        <path d="M0 0L4 2L0 4Z" fill="#6b4ea3"/>
+                      </marker>
+                    </defs>
+                    <rect width="140" height="140" rx="8" fill="#ece8e0"/>
+                    <rect x="56" y="0" width="28" height="140" fill="#cfc8bb"/>
+                    <rect x="0" y="56" width="140" height="28" fill="#cfc8bb"/>
+                    <path d="M70 8V132" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 5" opacity=".7"/>
+                    <path d="M8 70H132" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 5" opacity=".7"/>
+                    <!-- ego: bottom, going straight up -->
+                    <rect x="61" y="98" width="18" height="28" rx="3" fill="#3f8f4a"/>
+                    <rect x="65" y="102" width="10" height="7" rx="1" fill="#dcefda"/>
+                    <text x="48" y="116" text-anchor="end" font-size="9" font-weight="700" fill="#3f8f4a" font-family="Syne,sans-serif">Ego</text>
+                    <path d="M70 96V40" stroke="#3f8f4a" stroke-width="2" marker-end="url(#arr-ego-solid)"/>
+                    <!-- partner: right, yields (short dashed) -->
+                    <rect x="102" y="62" width="28" height="16" rx="3" fill="#6b4ea3"/>
+                    <rect x="106" y="65" width="7" height="9" rx="1" fill="#e8e0f5"/>
+                    <text x="116" y="54" text-anchor="middle" font-size="9" font-weight="700" fill="#6b4ea3" font-family="Syne,sans-serif">Partner</text>
+                    <path d="M100 70H84" stroke="#6b4ea3" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-partner-dash)"/>
+                  </svg>
+                  <p>Ego goes straight, Partner yields → <strong>Success</strong></p>
+                </div>
+                <p class="or-mid" aria-hidden="true">OR</p>
+                <div class="road-case">
+                  <svg viewBox="0 0 140 140" role="img" aria-label="Ego yields, partner turns right">
+                    <defs>
+                      <marker id="arr-partner-solid" markerWidth="4" markerHeight="4" refX="3.2" refY="2" orient="auto" markerUnits="userSpaceOnUse">
+                        <path d="M0 0L4 2L0 4Z" fill="#6b4ea3"/>
+                      </marker>
+                      <marker id="arr-ego-dash" markerWidth="4" markerHeight="4" refX="3.2" refY="2" orient="auto" markerUnits="userSpaceOnUse">
+                        <path d="M0 0L4 2L0 4Z" fill="#3f8f4a"/>
+                      </marker>
+                    </defs>
+                    <rect width="140" height="140" rx="8" fill="#ece8e0"/>
+                    <rect x="56" y="0" width="28" height="140" fill="#cfc8bb"/>
+                    <rect x="0" y="56" width="140" height="28" fill="#cfc8bb"/>
+                    <path d="M70 8V132" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 5" opacity=".7"/>
+                    <path d="M8 70H132" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 5" opacity=".7"/>
+                    <!-- ego: bottom, yields (short dashed) -->
+                    <rect x="61" y="98" width="18" height="28" rx="3" fill="#3f8f4a"/>
+                    <rect x="65" y="102" width="10" height="7" rx="1" fill="#dcefda"/>
+                    <text x="48" y="116" text-anchor="end" font-size="9" font-weight="700" fill="#3f8f4a" font-family="Syne,sans-serif">Ego</text>
+                    <path d="M70 96V82" stroke="#3f8f4a" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-ego-dash)"/>
+                    <!-- partner: right, turns up -->
+                    <rect x="102" y="62" width="28" height="16" rx="3" fill="#6b4ea3"/>
+                    <rect x="106" y="65" width="7" height="9" rx="1" fill="#e8e0f5"/>
+                    <text x="116" y="54" text-anchor="middle" font-size="9" font-weight="700" fill="#6b4ea3" font-family="Syne,sans-serif">Partner</text>
+                    <path d="M100 70H70V42" stroke="#6b4ea3" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#arr-partner-solid)"/>
+                  </svg>
+                  <p>Ego yields, Partner turns right → <strong>Success</strong></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </figure>
       </section>
 
       <section id="method">
         <p class="chapter">02</p>
-        <h2>How ReCord mitigates the reactivity reliance</h2>
+        <h2>ReCord: train without partner reactivity</h2>
         <p>
-          ReCord keeps the diversity of population-based training but changes how the partners are executed.
-          Before ego training, it collects <em>action traces</em> from a population of pre-trained policies.
-          During training, action traces are replayed instead of running their policies online.
-          Thus, partner's actions can no longer change in response to the ego's current behavior, so the ego must learn
-          to handle conflicts without depending on favorable partner adaptation.
+          Keep the diverse partner population.
+          Record each partner’s <em>action traces</em> once, then replay them instead of running partner policies online.
+          Partners no longer adapt mid-training, so the ego has to resolve the conflict itself.
         </p>
         <figure class="fig">
           <img src="images/overview.png" alt="Reactive-PBT executes pre-trained partner policies online; ReCord replays their pre-recorded action traces" loading="lazy">
-          <figcaption><strong>ReCord overview.</strong> Reactive-PBT runs partner policies online, while ReCord replays their pre-recorded action traces during ego training.</figcaption>
+          <figcaption>Online partner policies vs. replayed action traces.</figcaption>
         </figure>
         <div class="split">
           <article>
             <p class="tag">Reactive-PBT</p>
             <p class="flow">Partner policy <span>runs online</span></p>
-            <p>Partners observe the situation and can yield, brake, or avoid the ego in response.</p>
+            <p>Partners see the scene and can yield or dodge in response.</p>
           </article>
           <article class="focus">
             <p class="tag">ReCord</p>
             <p class="flow">Partner action trace <span>replayed</span></p>
-            <p>Partners follow actions recorded in advance. The ego's current behavior does not change their next action.</p>
+            <p>Partners play a fixed recording. Ego’s current move does not change what they do next.</p>
           </article>
         </div>
       </section>
@@ -172,45 +257,45 @@
         <p class="chapter">03</p>
         <h2>Zero-shot coordination experiment setup</h2>
         <div class="setup-group">
-          <p class="tag">Robustness across diverse population and sampling</p>
+          <p class="tag">Population and sampling</p>
           <div class="modes pair">
             <article>
               <h3>Population</h3>
-              <p><strong>ReCord is robust with diverse partner populations.</strong> L+N and Mix are predefined reward-based populations. ME is an unsupervised maximum-entropy population.</p>
+              <p>L+N and Mix: reward-based partner sets. ME: unsupervised maximum-entropy partners.</p>
             </article>
             <article>
               <h3>Sampling</h3>
-              <p><strong>ReCord is robust with diverse sampling methods.</strong> Uniform draws partners evenly. Curriculum and prioritized sampling are the structured alternatives.</p>
+              <p>Uniform, curriculum, or prioritized — how partners are drawn during ego training.</p>
             </article>
           </div>
         </div>
         <div class="setup-group">
           <p class="tag">Zero-shot partners</p>
           <p>
-            The same unseen partners are evaluated in two ways, reactive and non-reactive.
-            A reactive partner chooses its actions online as the scene changes.
-            A non-reactive partner follows an action trace recorded in advance.
+            Same unseen partners, two evaluations.
+            <em>Reactive:</em> the partner acts online.
+            <em>Non-reactive:</em> the partner follows a pre-recorded action trace.
           </p>
           <div class="modes">
           <article>
             <h3>US / USR</h3>
-            <p><strong>Unseen seeds.</strong> Partners use the same reward function as the training population but are trained with unseen random seeds. US evaluates them reactively, while USR uses their pre-recorded trajectories.</p>
+            <p><strong>Unseen seeds.</strong> Same reward family, new seeds. US = reactive. USR = replay.</p>
           </article>
           <article>
             <h3>UR / URR</h3>
-            <p><strong>Unseen rewards.</strong> Partners are trained with reward functions unseen during ego training, creating behavioral mismatch. 
-              UR evaluates them reactively, while URR uses pre-recorded trajectories.</p>
+            <p><strong>Unseen rewards.</strong> Partners trained under rewards the ego never saw. UR = reactive. URR = replay.</p>
           </article>
           <article>
             <h3>LR</h3>
-            <p><strong>Human log-replay.</strong> Partners follow recorded human trajectories, providing a natural non-reactive evaluation.</p>
+            <p><strong>Human log-replay.</strong> Partners follow recorded human trajectories.</p>
           </article>
           </div>
         </div>
         <p>
-          <strong>reactivity reliance gap</strong> is measured by the change in <em>collision metrics (at-fault collision, collision rate)</em> between the non-reactive and reactive evaluations
-          (USR − US, or URR − UR). A smaller gap indicates less performance degradation when partner reactivity is removed,
-          but it must be considered alongside collision and task-success performance in both modes.
+          <strong>Reactivity reliance gap</strong> = non-reactive minus reactive collision metrics
+          (USR − US, or URR − UR).
+          Smaller gap means less collapse when partners stop helping.
+          Still read it next to raw collisions and success in both modes.
         </p>
         <div class="metric-wrap">
           <table class="metrics">
@@ -227,19 +312,19 @@
               </tr>
               <tr>
                 <th scope="row">Collision rate</th>
-                <td>Episodes with a collision, as a percentage.</td>
+                <td>Share of episodes with a collision.</td>
               </tr>
               <tr>
                 <th scope="row">At-fault collision</th>
-                <td>Collisions attributed to the ego, as a percentage.</td>
+                <td>Share of collisions blamed on the ego.</td>
               </tr>
               <tr>
                 <th scope="row">Completion</th>
-                <td>Episodes in which the ego reaches the goal.</td>
+                <td>Ego reaches the goal.</td>
               </tr>
               <tr>
                 <th scope="row">Success</th>
-                <td>Episodes in which the ego reaches the goal without a collision.</td>
+                <td>Goal reached, no collision.</td>
               </tr>
             </tbody>
           </table>
@@ -247,42 +332,42 @@
       </section>
 
       <section id="results">
-        <p class="chapter">04</p>
-        <h2>ReCord mitigates the reactivity reliance and improves zero-shot coordination in non-reactive evaluation</h2>
+        <p class="chapter">04 · Result 1</p>
+        <h2>Non-reactive collisions drop</h2>
         <p>
-          ReCord reduces the reactivity reliance gap across collision metrics while remaining competitive with Reactive-PBT under reactive evaluation with unseen partners.
-          The reduction corresponds to fewer collisions under non-reactive evaluation, including human log-replay, while task completion is largely preserved.
+          The reactivity reliance gap shrinks.
+          Non-reactive collisions fall — including human log-replay.
+          On reactive eval, ReCord stays close to Reactive-PBT.
         </p>
 
-        <h3>ReCord reduces reactivity reliance</h3>
+        <h3>Reactivity reliance goes down</h3>
         <p>
-          With the L+N population under uniform sampling, the reactivity reliance gap shrinks for both unseen seeds and unseen rewards.
-          The values below are <strong>collision count</strong>.
+          L+N population, uniform sampling. Numbers are <strong>collision count</strong>.
         </p>
         <div class="stats">
           <article>
             <p class="stat-k">Unseen-seed reactivity reliance gap</p>
             <p class="stat-m">Collision count</p>
             <p class="stat-n">0.123 <span>→</span> 0.045</p>
-            <p>USR − US, Reactive-PBT → ReCord. Replayed collisions fall from 0.213 to 0.147 per agent.</p>
+            <p>USR − US, Reactive-PBT → ReCord. Replayed collisions: 0.213 → 0.147 per agent.</p>
           </article>
           <article>
             <p class="stat-k">Unseen-reward reactivity reliance gap</p>
             <p class="stat-m">Collision count</p>
             <p class="stat-n">0.126 <span>→</span> 0.053</p>
-            <p>URR − UR, Reactive-PBT → ReCord. Replayed collisions fall from 0.245 to 0.170 per agent.</p>
+            <p>URR − UR, Reactive-PBT → ReCord. Replayed collisions: 0.245 → 0.170 per agent.</p>
           </article>
           <article>
             <p class="stat-k">Human log-replay collisions</p>
             <p class="stat-m">Collision count</p>
             <p class="stat-n">0.451 <span>→</span> 0.293</p>
-            <p>Reactive-PBT → ReCord with prioritized sampling: 35.0% fewer collisions count.</p>
+            <p>Prioritized sampling: 35.0% fewer collisions vs Reactive-PBT.</p>
           </article>
         </div>
         <p>
-          Under reactive unseen-seed evaluation with uniform sampling, Reactive-PBT has slightly fewer collisions
-          (0.090 vs. 0.102 per agent) and a slightly higher success rate (97.5% vs. 97.0%).
-          Reactive evaluation is broadly comparable. The smaller gap should be read together with collision performance in both modes, rather than as a standalone improvement.
+          Reactive unseen-seed, uniform sampling: Reactive-PBT is slightly ahead
+          (0.090 vs. 0.102 collisions; 97.5% vs. 97.0% success).
+          The win is the smaller non-reactive drop, not winning every reactive cell.
         </p>
         <figure class="clip">
           <div class="clip-stage">
@@ -290,21 +375,21 @@
             <span class="pane-wash" style="left: calc(100% / 3)" data-at="2.8" aria-hidden="true"></span>
             <span class="pane-wash" style="left: calc(200% / 3)" data-at="2.9" aria-hidden="true"></span>
           </div>
-          <figcaption><strong>USR evaluation mode.</strong> ReCord completes the interaction by avoiding the collision, while Reactive-PBT and self-play collide in this example.</figcaption>
+          <figcaption>USR: ReCord clears the conflict; Reactive-PBT and self-play collide.</figcaption>
         </figure>
         <figure class="fig">
           <div class="fig-pair">
             <img src="images/population.png" alt="Collision performance under matched US–USR and UR–URR evaluations for L+N, Mix, and ME populations" loading="lazy">
             <img src="images/sampling.png" alt="Collision performance under matched US–USR and UR–URR evaluations for uniform, prioritized, and curriculum sampling" loading="lazy">
           </div>
-          <figcaption>Across population generation (L+N, Mix, and ME) and partner sampling (uniform, prioritized, and curriculum), 
-            ReCord reduces the reactivity reliance gap and generally lowers collision rates under non-reactive evaluation.</figcaption>
+          <figcaption>Across populations and sampling schemes, the reliance gap and non-reactive collisions shrink.</figcaption>
         </figure>
 
-        <h3>Better coordination with human log-replay</h3>
+        <h3>Human log-replay gets better too</h3>
         <p>
-          ReCord reduces collision count, collision rate, and at-fault collision relative to Reactive-PBT, while generally maintaining or improving completion and success.
-          On log-replay, structured sampling further reduces ReCord's collision count. The same reduction is not observed consistently for Reactive-PBT.
+          Collision count, collision rate, and at-fault all drop vs Reactive-PBT.
+          Completion and success stay up.
+          Structured sampling helps ReCord here more than it helps Reactive-PBT.
         </p>
         <figure class="clip">
           <div class="clip-stage">
@@ -312,32 +397,32 @@
             <span class="pane-wash" style="left: calc(100% / 3)" data-at="3.8" aria-hidden="true"></span>
             <span class="pane-wash" style="left: calc(200% / 3)" data-at="3.4" aria-hidden="true"></span>
           </div>
-          <figcaption><strong>Human log-replay evaluation mode.</strong> The replayed human partner cannot respond to counterfactual ego actions. ReCord maintains separation in this example by slowing down for the vehicle ahead; Reactive-PBT and self-play collide.</figcaption>
+          <figcaption>Log-replay: ReCord slows for the lead vehicle; baselines collide.</figcaption>
         </figure>
         <figure class="fig">
           <img src="images/logreplay.png" alt="ReCord and baseline comparisons on human log-replay driving outcomes" loading="lazy">
-          <figcaption>Human log-replay. ReCord reduces collision count, collision rate, and at-fault collision relative to Reactive-PBT, while completion and success are maintained or improved. Partners follow fixed human trajectories.</figcaption>
+          <figcaption>Against fixed human traces: fewer collisions and at-faults, completion held.</figcaption>
         </figure>
 
       </section>
 
       <section id="fast">
-        <p class="chapter">05</p>
-        <h2>Computational efficiency</h2>
+        <p class="chapter">05 · Result 2</p>
+        <h2>Also faster</h2>
         <p>
-          Raw training throughput is measured over 100 million steps on one RTX 3090, for four seeds, under uniform, prioritized, and curriculum sampling.
+          100M steps, one RTX 3090, four seeds. Uniform / prioritized / curriculum.
         </p>
         <div class="speed">
           <p class="fast-n">126K <span>vs</span> 42K</p>
           <p class="fast-unit">Raw SPS · uniform sampling · single RTX 3090</p>
           <p>
-            ReCord reaches about 3× higher raw SPS across these strategies.
-            Amortizing the one-time replay preparation over the 2 × 10<sup>9</sup>-step budget leaves about 123K effective SPS under uniform sampling, 2.9× Reactive-PBT, with less than 3% overhead.
+            ~3× raw SPS.
+            Amortize the one-time replay prep over 2 × 10<sup>9</sup> steps: ~123K effective SPS, 2.9× Reactive-PBT, under 3% overhead.
           </p>
         </div>
         <figure class="fig">
           <img src="images/sps.png" alt="Raw and effective training throughput of Reactive-PBT and ReCord under uniform, prioritized, and curriculum sampling" loading="lazy">
-          <figcaption><strong>Computational efficiency.</strong> Raw SPS is measured over 100M-step runs, while effective SPS amortizes the one-time preparation cost over the full 2 × 10<sup>9</sup>-step training budget. Error bars indicate standard deviation.</figcaption>
+          <figcaption>Raw SPS over 100M steps; effective SPS folds in prep cost over 2×10<sup>9</sup> steps.</figcaption>
         </figure>
       </section>
 
@@ -345,10 +430,10 @@
         <p class="chapter">06</p>
         <h2>Paper and earlier version</h2>
         <p>
-          The updated ReCord manuscript is currently available as a submission draft; a public citation will be added when released.
-          An earlier version, <em>ReCord: Replay Coordination for Safe and Robust Population-Based Training in Autonomous Driving</em>,
-          appeared at the Trustworthy AI for Good workshop at ICML 2026.
-          <a href="https://openreview.net/pdf?id=yf1h6EUF88" target="_blank" rel="noopener noreferrer">Read the workshop version</a>.
+          Full manuscript: submission draft for now. Citation will go here when it is public.
+          Workshop version at ICML 2026 Trustworthy AI for Good:
+          <em>ReCord: Replay Coordination for Safe and Robust Population-Based Training in Autonomous Driving</em>.
+          <a href="https://openreview.net/pdf?id=yf1h6EUF88" target="_blank" rel="noopener noreferrer">Read it</a>.
         </p>
         <h3>Citation</h3>
         <p>Fields stay empty until the citation is public.</p>
